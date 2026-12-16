@@ -500,19 +500,21 @@ var CONFIG = {
     var what = Array.prototype.map.call(form.querySelectorAll('input[name=what]:checked'), function (c) { return c.value; });
     var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim(), email = $('#f-email').value.trim();
     var state = $('#f-state').value;
+    var btn = form.querySelector('button[type=submit]');
+    function say(m, el) { if (m) err.textContent = m; (el || err).scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     err.textContent = ''; out.hidden = true;
-    if (!what.length) { err.textContent = 'Choose at least one thing to insure.'; return; }
-    if (!name) { err.textContent = 'Enter your name.'; $('#f-name').focus(); return; }
-    if (!phone && !email) { err.textContent = 'Enter a phone number or an email so we can reach you.'; $('#f-phone').focus(); return; }
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'That email address does not look right.'; $('#f-email').focus(); return; }
-    if (state === 'Other') { err.textContent = 'We are licensed in Arizona, California, Nevada and Texas, so we cannot quote other states.'; return; }
+    if (!what.length) { say('Choose at least one thing to insure.'); return; }
+    if (!name) { say('Enter your name.'); $('#f-name').focus(); return; }
+    if (!phone && !email) { say('Enter a phone number or an email so we can reach you.'); $('#f-phone').focus(); return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { say('That email address does not look right.'); $('#f-email').focus(); return; }
+    if (state === 'Other') { say('We are licensed in Arizona, California, Nevada and Texas, so we cannot quote other states.'); return; }
     var summary = ['Quote request for Last Rodeo LLC', 'Name: ' + name, 'Phone: ' + (phone || '-'), 'Email: ' + (email || '-'), 'State: ' + state,
       'Insure: ' + what.join(', '), 'Best time: ' + $('#f-when').value, 'Notes: ' + ($('#f-notes').value.trim() || '-')].join('\n');
 
     function showManual() {
       var contact = CONFIG.phone ? 'Please call us at ' + esc(CONFIG.phone) + (CONFIG.email ? ' or email ' + esc(CONFIG.email) : '') + ' and we will take it from there.' : 'Online requests are not switched on yet. Please contact the office directly.';
       out.innerHTML = '<strong>Your request has not been sent.</strong><p>' + contact + ' Tap Email this request to send it from your email app, or copy the details below.</p><pre id="f-pre">' + esc(summary) + '</pre><div class="cta">' + (CONFIG.email ? '<a class="btn" href="mailto:' + esc(CONFIG.email) + '?subject=' + encodeURIComponent('Quote request: ' + name) + '&body=' + encodeURIComponent(summary) + '">Email this request</a>' : '') + '<button type="button" class="btn line" id="f-copy">Copy details</button></div>';
-      out.hidden = false;
+      out.hidden = false; btn.disabled = false; btn.textContent = 'Send my request'; say('', out);
       $('#f-copy').addEventListener('click', function () {
         var b = this;
         function ok() { b.textContent = 'Copied'; }
@@ -521,9 +523,10 @@ var CONFIG = {
       });
     }
     if (!CONFIG.formEndpoint) { showManual(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
     fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New quote request: ' + name + ' (' + what.join(', ') + ')', _template: 'table', name: name, phone: phone, email: email, state: state, insure: what.join(', '), best_time: $('#f-when').value, notes: $('#f-notes').value.trim(), message: summary }) })
       .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error('not sent'); out.innerHTML = '<strong>Thank you, ' + esc(name) + '.</strong><p>We received your request and will follow up during office hours.</p>'; out.hidden = false; form.reset(); })
+      .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error('not sent'); out.innerHTML = '<strong>Thank you, ' + esc(name) + '.</strong><p>We received your request and will follow up during office hours.</p>'; out.hidden = false; form.reset(); btn.disabled = false; btn.textContent = 'Send my request'; say('', out); })
       .catch(showManual);
   });
 })();

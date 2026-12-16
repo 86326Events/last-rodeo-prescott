@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://86326events.github.io/last-rodeo-prescott/sitemap.xml
+Sitemap: https://prescottinsuranceagent.com/sitemap.xml

@@ -6,4 +6,4 @@ Website for Last Rodeo LLC (GEICO local agent) serving the Prescott area: Presco
 - `insurance-<town>-az.html` is one page per town.
 - Served with GitHub Pages (Settings > Pages > Deploy from a branch > main > /(root)).
 
-If you add a custom domain, replace `https://86326events.github.io/last-rodeo-prescott/` with it in every file (canonical links, sitemap.xml and robots.txt), then submit the sitemap in Google Search Console and Bing Webmaster Tools.
+Custom domain: https://prescottinsuranceagent.com/ (set in the `CNAME` file). If it ever changes, replace it in every file (canonical links, structured data, sitemap.xml and robots.txt), then resubmit the sitemap in Google Search Console and Bing Webmaster Tools.

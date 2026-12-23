@@ -235,6 +235,15 @@ footer b { color: var(--peak-ink); }
 footer p { max-width: 60rem; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* day scene while open, night scene while closed */
+.hero .at-night, .hero.night .at-day { display: none; }
+.hero.night .at-night { display: block; }
+.hero:not(.night) { background: #1c6fb4 linear-gradient(#1262a8, #2279bf); }
+.hero:not(.night) .lede, .hero:not(.night) .states em { color: #fff !important; }
+.hero:not(.night) .hl > .eyebrow { color: #ffe39a; }
+.hero:not(.night) .btn.alt, .hero:not(.night) .states span { background: #0d4c82; border-color: rgba(255,255,255,.55); }
+.hero:not(.night) .wx { background: rgba(8,38,64,.86); }
+@media (max-width: 899px) { .far-sky { display: none; } }
 </style>
 
 <meta name="description" content="Last Rodeo LLC is a local GEICO Exclusive Agent in Prescott, AZ serving Prescott Valley, Chino Valley, Paulden, Dewey-Humboldt and the whole Prescott area. Auto, motorcycle, RV and mobile home insurance. Open Saturdays. Call (928) 227-9850.">
@@ -262,7 +271,35 @@ footer p { max-width: 60rem; }
 
 <main id="top">
 <section class="hero">
-  <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2033" stop-opacity="0"/><stop offset="1" stop-color="#f2a541" stop-opacity=".45"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6f8c"/><stop offset="1" stop-color="#17405e"/></linearGradient></defs><g fill="#fff8e6"><circle cx="40" cy="30" r="1.5" opacity=".9"/><circle cx="120" cy="80" r="1" opacity=".7"/><circle cx="210" cy="40" r="1.4" opacity=".8"/><circle cx="300" cy="110" r="1" opacity=".6"/><circle cx="390" cy="25" r="1.6" opacity=".9"/><circle cx="470" cy="70" r="1.1" opacity=".7"/><circle cx="560" cy="30" r="1.3" opacity=".8"/><circle cx="640" cy="95" r="1" opacity=".6"/><circle cx="720" cy="50" r="1.5" opacity=".8"/><circle cx="800" cy="20" r="1.2" opacity=".9"/><circle cx="880" cy="85" r="1.4" opacity=".7"/><circle cx="960" cy="40" r="1.1" opacity=".8"/><circle cx="1040" cy="100" r="1.5" opacity=".6"/><circle cx="1120" cy="35" r="1.2" opacity=".9"/><circle cx="1180" cy="90" r="1" opacity=".7"/><circle cx="250" cy="150" r="1" opacity=".5"/><circle cx="700" cy="160" r="1.1" opacity=".5"/><circle cx="150" cy="190" r="1.2" opacity=".5"/></g><circle cx="1010" cy="150" r="26" fill="#f6e3b4" opacity=".9"/><rect x="0" y="280" width="1200" height="320" fill="url(#dusk)"/><path d="M0 440 C120 410 220 400 330 380 C420 365 500 395 600 380 C700 365 760 400 860 395 C960 390 1060 360 1200 380 V600 H0Z" fill="#3e6a86"/><path d="M640 470 C700 450 760 430 810 400 C830 388 845 360 852 330 C858 300 870 282 892 280 C916 278 930 298 934 330 C938 360 950 385 985 405 C1040 435 1110 450 1200 462 V600 H640Z" fill="#2c5570"/><path d="M0 492 C160 470 320 480 470 468 S800 470 1000 480 S1150 476 1200 478 V600 H0Z" fill="#244a5f"/><rect x="0" y="520" width="1200" height="80" fill="url(#lake)"/><g fill="#f6e3b4" opacity=".35"><rect x="980" y="532" width="60" height="2" rx="1"/><rect x="990" y="544" width="40" height="2" rx="1"/><rect x="1000" y="556" width="22" height="2" rx="1"/></g><g><ellipse cx="90" cy="505" rx="80" ry="40" fill="#8a6a4a"/><ellipse cx="60" cy="462" rx="42" ry="30" fill="#a07a52"/><ellipse cx="128" cy="470" rx="36" ry="26" fill="#946f4c"/><ellipse cx="95" cy="432" rx="26" ry="20" fill="#b48a5c"/><ellipse cx="230" cy="515" rx="70" ry="30" fill="#7c5e42"/><ellipse cx="215" cy="482" rx="38" ry="24" fill="#9a7550"/><ellipse cx="250" cy="462" rx="24" ry="18" fill="#ad845a"/><ellipse cx="380" cy="522" rx="50" ry="18" fill="#6f553d"/><ellipse cx="372" cy="503" rx="28" ry="16" fill="#8f6c4a"/><ellipse cx="560" cy="524" rx="36" ry="12" fill="#6f553d"/><ellipse cx="1120" cy="512" rx="90" ry="34" fill="#7c5e42"/><ellipse cx="1100" cy="476" rx="44" ry="28" fill="#9a7550"/><ellipse cx="1150" cy="460" rx="30" ry="22" fill="#ad845a"/><ellipse cx="1132" cy="432" rx="18" ry="14" fill="#b48a5c"/></g><g fill="#5b4632" opacity=".55"><ellipse cx="90" cy="545" rx="70" ry="10"/><ellipse cx="230" cy="548" rx="60" ry="8"/><ellipse cx="1120" cy="548" rx="80" ry="10"/></g><g fill="#1f4a3a"><path transform="translate(30 470) scale(.75)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(300 480) scale(.6)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1060 470) scale(.7)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><circle cx="420" cy="482" r="14"/><circle cx="436" cy="486" r="11"/><circle cx="760" cy="480" r="12"/><circle cx="775" cy="484" r="9"/></g><path d="M0 588 H1200 V600 H0Z" fill="#102838"/></svg>
+<script>
+/* Office hours in Arizona time, Sunday to Saturday, closed on federal holidays.
+   The top of the page shows a day scene while the office is open and a night scene while it is closed. */
+var OFFICE_HOURS = [null, [9, 17], [9, 17], [9, 17], [9, 17], [9, 17], [10, 15]];
+function holidayOn(t) { /* t = midnight UTC of the calendar day; returns the holiday name or '' */
+  function fixed(x) { var d = new Date(x); return { '1/1': 'New Year’s Day', '6/19': 'Juneteenth', '7/4': 'Independence Day', '11/11': 'Veterans Day', '12/25': 'Christmas Day' }[(d.getUTCMonth() + 1) + '/' + d.getUTCDate()] || ''; }
+  var D = 864e5, d = new Date(t), w = d.getUTCDay(), m = d.getUTCMonth() + 1, n = d.getUTCDate(), nth = Math.ceil(n / 7);
+  if (fixed(t)) return fixed(t);
+  if (w === 5 && fixed(t + D)) return fixed(t + D) + ' (observed)';
+  if (w === 1 && fixed(t - D)) return fixed(t - D) + ' (observed)';
+  if (w === 1 && m === 1 && nth === 3) return 'Martin Luther King Jr. Day';
+  if (w === 1 && m === 2 && nth === 3) return 'Presidents’ Day';
+  if (w === 1 && m === 5 && n > 24) return 'Memorial Day';
+  if (w === 1 && m === 9 && nth === 1) return 'Labor Day';
+  if (w === 1 && m === 10 && nth === 2) return 'Columbus Day';
+  if (w === 4 && m === 11 && nth === 4) return 'Thanksgiving Day';
+  return '';
+}
+function hoursOn(t) { return holidayOn(t) ? null : OFFICE_HOURS[new Date(t).getUTCDay()]; }
+function officeNow() {
+  var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  var t = Date.UTC(+p.year, +p.month - 1, +p.day), hr = (+p.hour % 24) + (+p.minute) / 60, h = hoursOn(t);
+  return { t: t, day: new Date(t).getUTCDay(), hr: hr, hours: h, holiday: holidayOn(t), open: !!(h && hr >= h[0] && hr < h[1]) };
+}
+function paintSky() { document.querySelector('.hero').classList.toggle('night', !officeNow().open); }
+paintSky();
+</script>
+  <svg class="scene at-day" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dusk-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2033" stop-opacity="0"/><stop offset="1" stop-color="#f2a541" stop-opacity=".45"/></linearGradient><linearGradient id="lake-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa9d6"/><stop offset="1" stop-color="#1d6ba3"/></linearGradient></defs><defs><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaf8" stop-opacity="0"/><stop offset="1" stop-color="#cfeaf8" stop-opacity=".75"/></linearGradient><linearGradient id="hz2" x1="0" y1="0" x2="1" y2="0"><stop offset=".53" stop-color="#000"/><stop offset=".66" stop-color="#fff"/></linearGradient><mask id="hm"><rect width="1200" height="600" fill="url(#hz2)"/></mask></defs><rect class="far-sky" y="180" width="1200" height="270" fill="url(#haze)" mask="url(#hm)"/><g class="far-sky" fill="#fff"><path d="M684 268 a11 11 0 0 1 6 -20 a17 17 0 0 1 31 -4 a13 13 0 0 1 20 10 a8 8 0 0 1 1 14Z"/><path d="M808 246 a8 8 0 0 1 5 -15 a12 12 0 0 1 22 -3 a9 9 0 0 1 14 7 a6 6 0 0 1 1 11Z" opacity=".9"/><circle cx="918" cy="244" r="17" fill="#fff3b8"/><circle cx="918" cy="244" r="25" fill="#fff3b8" opacity=".3"/></g><path d="M0 440 C120 410 220 400 330 380 C420 365 500 395 600 380 C700 365 760 400 860 395 C960 390 1060 360 1200 380 V600 H0Z" fill="#4c7d55"/><path d="M640 470 C700 450 760 430 810 400 C830 388 845 360 852 330 C858 300 870 282 892 280 C916 278 930 298 934 330 C938 360 950 385 985 405 C1040 435 1110 450 1200 462 V600 H640Z" fill="#7d6547"/><path d="M0 492 C160 470 320 480 470 468 S800 470 1000 480 S1150 476 1200 478 V600 H0Z" fill="#3b6d42"/><rect x="0" y="520" width="1200" height="80" fill="url(#lake-d)"/><g fill="#ffffff" opacity=".35"><rect x="980" y="532" width="60" height="2" rx="1"/><rect x="990" y="544" width="40" height="2" rx="1"/><rect x="1000" y="556" width="22" height="2" rx="1"/></g><g><ellipse cx="90" cy="505" rx="80" ry="40" fill="#b98a5e"/><ellipse cx="60" cy="462" rx="42" ry="30" fill="#cfa070"/><ellipse cx="128" cy="470" rx="36" ry="26" fill="#c39466"/><ellipse cx="95" cy="432" rx="26" ry="20" fill="#dcb081"/><ellipse cx="230" cy="515" rx="70" ry="30" fill="#ae8058"/><ellipse cx="215" cy="482" rx="38" ry="24" fill="#c99a6b"/><ellipse cx="250" cy="462" rx="24" ry="18" fill="#d8ab7b"/><ellipse cx="380" cy="522" rx="50" ry="18" fill="#a47850"/><ellipse cx="372" cy="503" rx="28" ry="16" fill="#c09064"/><ellipse cx="560" cy="524" rx="36" ry="12" fill="#a47850"/><ellipse cx="1120" cy="512" rx="90" ry="34" fill="#ae8058"/><ellipse cx="1100" cy="476" rx="44" ry="28" fill="#c99a6b"/><ellipse cx="1150" cy="460" rx="30" ry="22" fill="#d8ab7b"/><ellipse cx="1132" cy="432" rx="18" ry="14" fill="#dcb081"/></g><g fill="#5b4632" opacity=".55"><ellipse cx="90" cy="545" rx="70" ry="10"/><ellipse cx="230" cy="548" rx="60" ry="8"/><ellipse cx="1120" cy="548" rx="80" ry="10"/></g><g fill="#1d5a34"><path transform="translate(30 470) scale(.75)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(300 480) scale(.6)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1060 470) scale(.7)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><circle cx="420" cy="482" r="14"/><circle cx="436" cy="486" r="11"/><circle cx="760" cy="480" r="12"/><circle cx="775" cy="484" r="9"/></g><path d="M0 588 H1200 V600 H0Z" fill="#1d4d33"/></svg>
+  <svg class="scene at-night" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2033" stop-opacity="0"/><stop offset="1" stop-color="#f2a541" stop-opacity=".45"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6f8c"/><stop offset="1" stop-color="#17405e"/></linearGradient></defs><g fill="#fff8e6"><circle cx="40" cy="30" r="1.5" opacity=".9"/><circle cx="120" cy="80" r="1" opacity=".7"/><circle cx="210" cy="40" r="1.4" opacity=".8"/><circle cx="300" cy="110" r="1" opacity=".6"/><circle cx="390" cy="25" r="1.6" opacity=".9"/><circle cx="470" cy="70" r="1.1" opacity=".7"/><circle cx="560" cy="30" r="1.3" opacity=".8"/><circle cx="640" cy="95" r="1" opacity=".6"/><circle cx="720" cy="50" r="1.5" opacity=".8"/><circle cx="800" cy="20" r="1.2" opacity=".9"/><circle cx="880" cy="85" r="1.4" opacity=".7"/><circle cx="960" cy="40" r="1.1" opacity=".8"/><circle cx="1040" cy="100" r="1.5" opacity=".6"/><circle cx="1120" cy="35" r="1.2" opacity=".9"/><circle cx="1180" cy="90" r="1" opacity=".7"/><circle cx="250" cy="150" r="1" opacity=".5"/><circle cx="700" cy="160" r="1.1" opacity=".5"/><circle cx="150" cy="190" r="1.2" opacity=".5"/></g><circle cx="1010" cy="150" r="26" fill="#f6e3b4" opacity=".9"/><rect x="0" y="280" width="1200" height="320" fill="url(#dusk)"/><path d="M0 440 C120 410 220 400 330 380 C420 365 500 395 600 380 C700 365 760 400 860 395 C960 390 1060 360 1200 380 V600 H0Z" fill="#3e6a86"/><path d="M640 470 C700 450 760 430 810 400 C830 388 845 360 852 330 C858 300 870 282 892 280 C916 278 930 298 934 330 C938 360 950 385 985 405 C1040 435 1110 450 1200 462 V600 H640Z" fill="#2c5570"/><path d="M0 492 C160 470 320 480 470 468 S800 470 1000 480 S1150 476 1200 478 V600 H0Z" fill="#244a5f"/><rect x="0" y="520" width="1200" height="80" fill="url(#lake)"/><g fill="#f6e3b4" opacity=".35"><rect x="980" y="532" width="60" height="2" rx="1"/><rect x="990" y="544" width="40" height="2" rx="1"/><rect x="1000" y="556" width="22" height="2" rx="1"/></g><g><ellipse cx="90" cy="505" rx="80" ry="40" fill="#8a6a4a"/><ellipse cx="60" cy="462" rx="42" ry="30" fill="#a07a52"/><ellipse cx="128" cy="470" rx="36" ry="26" fill="#946f4c"/><ellipse cx="95" cy="432" rx="26" ry="20" fill="#b48a5c"/><ellipse cx="230" cy="515" rx="70" ry="30" fill="#7c5e42"/><ellipse cx="215" cy="482" rx="38" ry="24" fill="#9a7550"/><ellipse cx="250" cy="462" rx="24" ry="18" fill="#ad845a"/><ellipse cx="380" cy="522" rx="50" ry="18" fill="#6f553d"/><ellipse cx="372" cy="503" rx="28" ry="16" fill="#8f6c4a"/><ellipse cx="560" cy="524" rx="36" ry="12" fill="#6f553d"/><ellipse cx="1120" cy="512" rx="90" ry="34" fill="#7c5e42"/><ellipse cx="1100" cy="476" rx="44" ry="28" fill="#9a7550"/><ellipse cx="1150" cy="460" rx="30" ry="22" fill="#ad845a"/><ellipse cx="1132" cy="432" rx="18" ry="14" fill="#b48a5c"/></g><g fill="#5b4632" opacity=".55"><ellipse cx="90" cy="545" rx="70" ry="10"/><ellipse cx="230" cy="548" rx="60" ry="8"/><ellipse cx="1120" cy="548" rx="80" ry="10"/></g><g fill="#1f4a3a"><path transform="translate(30 470) scale(.75)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(300 480) scale(.6)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1060 470) scale(.7)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><circle cx="420" cy="482" r="14"/><circle cx="436" cy="486" r="11"/><circle cx="760" cy="480" r="12"/><circle cx="775" cy="484" r="9"/></g><path d="M0 588 H1200 V600 H0Z" fill="#102838"/></svg>
   <div class="wrap">
    <div class="hl">
     <span class="eyebrow">Prescott, Arizona · Everybody’s Hometown</span>
@@ -442,7 +479,7 @@ footer p { max-width: 60rem; }
 <section class="sec" id="faq">
   <div class="wrap" style="max-width:820px">
     <div class="head"><span class="eyebrow">Questions</span><h2>Common questions</h2></div>
-    <details class="faq"><summary>Are you open on weekends?</summary><p>Yes. We are open every Saturday from 10 AM to 3 PM, so you can call us on your day off. Weekdays we are open Monday through Friday from 9 AM to 5 PM. We are closed Sundays.</p></details>
+    <details class="faq"><summary>Are you open on weekends?</summary><p>Yes. We are open every Saturday from 10 AM to 3 PM, so you can call us on your day off. Weekdays we are open Monday through Friday from 9 AM to 5 PM. We are closed Sundays and federal holidays.</p></details>
     <details class="faq"><summary>Is Last Rodeo the same as GEICO?</summary><p>Last Rodeo LLC is a local insurance agency that writes GEICO policies and policies from other carriers. GEICO and our other carriers are separate companies, and each policy is issued by the carrier you choose.</p></details>
     <details class="faq"><summary>Which states can you help in?</summary><p>We are licensed in Arizona, California, Nevada and Texas. We can only discuss and quote insurance in those states.</p></details>
     <details class="faq"><summary>What can you insure?</summary><p>Auto through GEICO. Motorcycle, RV and motorhome through GEICO and partner carriers. Homeowners, mobile home, renters and classic car through partner carriers. Our partner carriers include Travelers, Foremost, Assurant and American Modern. We can also write umbrella policies.</p></details>
@@ -567,26 +604,24 @@ var CONFIG = {
 })();
 
 /* ===== Weekend hours and open-now status (Arizona time, no daylight saving) ===== */
-(function () {
+function refreshHours() {
   'use strict';
-  var HOURS = [null, [9, 17], [9, 17], [9, 17], [9, 17], [9, 17], [10, 15]]; // Sun..Sat
-  var NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], DAY = 864e5, TZ = '';
   function fmt(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
-  var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-  var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), hr = (+p.hour % 24) + (+p.minute) / 60;
-  var order = [1, 2, 3, 4, 5, 6, 0];
-  document.getElementById('week').innerHTML = order.map(function (d) {
-    var h = HOURS[d], cls = (d === 6 ? 'sat ' : '') + (h ? '' : 'closed ') + (d === day ? 'today' : '');
-    return '<li class="' + cls.trim() + '"><span>' + NAMES[d] + (d === day ? ' (today)' : '') + '</span><span>' + (h ? fmt(h[0]) + ' – ' + fmt(h[1]) : 'Closed') + '</span></li>';
+  var now = officeNow(), h = now.hours, order = [1, 2, 3, 4, 5, 6, 0];
+  document.getElementById('week').innerHTML = order.map(function (d, i) {
+    var t = now.t + (i - order.indexOf(now.day)) * DAY, x = hoursOn(t), hol = holidayOn(t), today = d === now.day;
+    var cls = (d === 6 ? 'sat ' : '') + (x ? '' : 'closed ') + (today ? 'today' : '');
+    return '<li class="' + cls.trim() + '"><span>' + NAMES[d] + (today ? ' (today)' : '') + '</span><span>' + (x ? fmt(x[0]) + ' – ' + fmt(x[1]) : hol ? 'Closed, ' + hol : 'Closed') + '</span></li>';
   }).join('');
   var st = document.getElementById('status'), txt;
-  var h = HOURS[day];
-  if (h && hr >= h[0] && hr < h[1]) { st.classList.add('on'); txt = 'Open now until ' + fmt(h[1]) + (day === 6 ? '. Yes, on a Saturday!' : ''); }
+  st.classList.toggle('on', now.open);
+  if (now.open) txt = 'Open now until ' + fmt(h[1]) + TZ + (now.day === 6 ? '. Yes, on a Saturday!' : '');
   else {
-    var d = day, i = 0, next = null;
-    if (h && hr < h[0]) next = { d: day, t: h[0] };
-    while (!next && i < 7) { d = (d + 1) % 7; i++; if (HOURS[d]) next = { d: d, t: HOURS[d][0] }; }
-    txt = 'Closed now. Opens ' + (next.d === day ? 'today' : next.d === (day + 1) % 7 ? 'tomorrow' : NAMES[next.d]) + ' at ' + fmt(next.t) + (day >= 1 && day <= 5 ? '. Open Saturday 10 to 3.' : '');
+    var k = h && now.hr < h[0] ? 0 : 1; while (!hoursOn(now.t + k * DAY)) k++;
+    var t = now.t + k * DAY, d = new Date(t).getUTCDay(), sat = now.t + (6 - now.day) * DAY;
+    txt = (now.holiday ? 'Closed today for ' + now.holiday : 'Closed now') + '. Opens ' + (k === 0 ? 'today' : k === 1 ? 'tomorrow' : NAMES[d]) + ' at ' + fmt(hoursOn(t)[0]) + TZ +
+      (now.day >= 1 && now.day <= 5 && d !== 6 && hoursOn(sat) ? '. Open Saturday 10 to 3.' : '');
   }
   st.querySelector('span').textContent = txt;
   if (typeof CONFIG !== 'undefined' && CONFIG.phone) {
@@ -595,7 +630,9 @@ var CONFIG = {
     document.getElementById('weekend-call').textContent = 'Call ' + CONFIG.phone;
     document.getElementById('satbar-call').textContent = 'Call ' + CONFIG.phone;
   }
-})();
+}
+refreshHours();
+setInterval(function () { refreshHours(); paintSky(); }, 60000);
 
 /* ===== Local favorites and seasonal tips ===== */
 (function () {

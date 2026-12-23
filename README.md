@@ -1,6 +1,6 @@
-# Last Rodeo LLC, Prescott area
+# Last Rodeo Insurance, LLC, Prescott area
 
-Website for Last Rodeo LLC (GEICO local agent) serving the Prescott area: Prescott, Prescott Valley, Chino Valley, Paulden, Dewey-Humboldt, Mayer and Cordes Lakes, Skull Valley, Williamson Valley.
+Website for Last Rodeo Insurance, LLC (GEICO local agent) serving the Prescott area: Prescott, Prescott Valley, Chino Valley, Paulden, Dewey-Humboldt, Mayer and Cordes Lakes, Skull Valley, Williamson Valley.
 
 - `index.html` is the homepage. Edit the `CONFIG` block near the bottom to change phone, email, address, hours, license numbers or the form endpoint.
 - `insurance-<town>-az.html` is one page per town.

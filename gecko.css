@@ -1,0 +1,45 @@
+/* GEICO logo and Gecko art (approved images supplied by the agency). Art is only cropped and resized, never redrawn, flipped or recolored. */
+.brand img.gk-logo{display:block;height:46px;width:auto;background:#fff;border-radius:8px;padding:6px 9px;box-sizing:border-box;margin-bottom:4px}
+.gk{display:block;height:auto;pointer-events:none}
+/* product pages: Gecko stands on the edge of the banner */
+.hero.gk-hero{position:relative;padding-right:270px;min-height:330px}
+.gk-hero .gk{position:absolute;right:0;bottom:0;height:300px;width:auto;animation:gk-in .8s .15s cubic-bezier(.2,.9,.3,1.15) both}
+header.top:has(.gk-hero){overflow:hidden}
+@keyframes gk-in{from{transform:translateX(130%)}to{transform:none}}
+/* tip and call boxes */
+.gk-tip{display:flex;align-items:flex-end;gap:22px;background:var(--soft);border-radius:16px;padding:18px 22px 0;margin-top:2.2rem;overflow:hidden}
+.gk-tip .gk{flex:none;height:190px;width:auto}
+.gk-tip div{padding-bottom:20px;align-self:center}
+.gk-tip b{font:400 1.35rem/1.2 var(--display);color:var(--pine);display:block;margin-bottom:6px}
+.gk-tip p{margin:0}
+.callout.gk-call{display:flex;align-items:flex-end;gap:24px;padding-bottom:0;overflow:hidden}
+.gk-call .gk{flex:none;height:210px;width:auto}
+.gk-call>div{padding-bottom:20px;align-self:center;min-width:0}
+/* home page */
+.weekend .cal{display:flex;align-items:flex-end}
+.weekend .gk-golf{height:250px;width:auto;margin:0 auto}
+@media (min-width:880px){.weekend .wrap:has(.gk-golf){grid-template-columns:15rem 1fr 20rem}}
+.gk-faq{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.gk-faq .gk{height:190px;width:auto;flex:none}
+.gk-form{display:flex;align-items:flex-end;gap:16px}
+.gk-form .gk{height:210px;width:auto;flex:none}
+.gk-thanks{display:flex;align-items:flex-end;gap:16px}
+.gk-thanks .gk{height:170px;width:auto;flex:none}
+@media (max-width:700px){
+ .hero.gk-hero{padding-right:0;min-height:0}
+ .gk-hero .gk{height:205px;right:-6px}
+ .gk-hero .gk-cta{display:flex;flex-direction:column;align-items:flex-start;min-height:180px;padding-right:130px}
+ .gk-tip{gap:12px;padding:16px 16px 0}.gk-tip .gk{height:150px}
+ .callout.gk-call{gap:12px;padding:18px 16px 0}.gk-call .gk{height:165px}
+ .gk-faq .gk{height:140px}.gk-form .gk{height:160px}
+}
+@media (max-width:400px){.gk-tip .gk{height:125px}.gk-call .gk{height:135px}}
+@media (prefers-reduced-motion:reduce){.gk-hero .gk{animation:none}}
+/* phone: keep the home page's sticky header to two short rows */
+@media (max-width:700px){
+ .top>.bar:has(#phone-top) .nav{order:3;flex:1 0 100%}
+ .top>.bar:has(#phone-top){justify-content:space-between;gap:.3rem .75rem}
+ .top>.bar:has(#phone-top) .gk-logo{height:42px;margin:0}
+ .top>.bar:has(#phone-top) .brand span{display:none}
+ #phone-top{padding:.6rem .9rem}
+}
